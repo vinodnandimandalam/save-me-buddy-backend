@@ -15,9 +15,15 @@ class Settings(BaseSettings):
     otp_ttl_seconds: int = 300
     otp_request_cooldown_seconds: int = 60
     otp_max_attempts: int = 5
+    otp_test_mode: bool = False
     twilio_account_sid: str | None = None
     twilio_auth_token: str | None = None
     twilio_from_number: str | None = None
+
+    def otp_test_mode_is_enabled(self) -> bool:
+        return self.environment == "development" or (
+            self.environment == "test" and self.otp_test_mode
+        )
 
     @field_validator("database_url")
     @classmethod

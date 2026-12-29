@@ -48,7 +48,7 @@ otp_store = OTPStore()
 
 
 async def send_sms(phone: str, message: str) -> None:
-    if settings.environment == "development":
+    if settings.otp_test_mode_is_enabled():
         print(f"[Development SMS to {phone}] {message}")
         return
 
